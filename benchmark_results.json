@@ -1,0 +1,1516 @@
+{
+  "schema": "hqk-sim-v1",
+  "backend": "MockCryptoEngine",
+  "fallback_reason": "liboqs-python not installed",
+  "security": "emulated KEM/signatures; locally sampled QKD keys",
+  "tests": {
+    "run": 7,
+    "failures": 0,
+    "errors": 0
+  },
+  "benchmark": {
+    "iterations": 100,
+    "warmup": 5,
+    "scope": "single-process CPU wall time; both peers; includes ephemeral keygen and KME calls; excludes identity provisioning, network and QKD generation",
+    "total_ms": {
+      "mean": 0.502352,
+      "median": 0.4332,
+      "min": 0.418,
+      "max": 0.9995,
+      "p95": 0.8861
+    },
+    "step_ms": {
+      "ephemeral_keygen": {
+        "mean": 0.002814,
+        "median": 0.0024,
+        "min": 0.0022,
+        "max": 0.0092,
+        "p95": 0.0056
+      },
+      "M1_sign_serialize_parse_verify": {
+        "mean": 0.068043,
+        "median": 0.0607,
+        "min": 0.0577,
+        "max": 0.1625,
+        "p95": 0.1175
+      },
+      "M2_encaps_sign_verify_decaps": {
+        "mean": 0.114607,
+        "median": 0.09895000000000001,
+        "min": 0.0973,
+        "max": 0.2558,
+        "p95": 0.1962
+      },
+      "KME_enc_keys": {
+        "mean": 0.014991,
+        "median": 0.0127,
+        "min": 0.0114,
+        "max": 0.0383,
+        "p95": 0.0286
+      },
+      "M3_sign_serialize_parse_verify": {
+        "mean": 0.060852,
+        "median": 0.0542,
+        "min": 0.0528,
+        "max": 0.1124,
+        "p95": 0.104
+      },
+      "KME_dec_keys": {
+        "mean": 0.0061200000000000004,
+        "median": 0.0054,
+        "min": 0.0049,
+        "max": 0.0133,
+        "p95": 0.0106
+      },
+      "dual_prf_and_expansion_both_peers": {
+        "mean": 0.121993,
+        "median": 0.09684999999999999,
+        "min": 0.0943,
+        "max": 0.271,
+        "p95": 0.2219
+      },
+      "M4_finished_generate_verify": {
+        "mean": 0.020397,
+        "median": 0.017349999999999997,
+        "min": 0.0167,
+        "max": 0.0396,
+        "p95": 0.0375
+      },
+      "M5_finished_generate_verify": {
+        "mean": 0.020511,
+        "median": 0.0164,
+        "min": 0.016,
+        "max": 0.0995,
+        "p95": 0.0375
+      }
+    },
+    "wire_bytes": {
+      "M1": 4604,
+      "M2": 4486,
+      "M3": 3404,
+      "M4": 88,
+      "M5": 88
+    },
+    "total_wire_bytes": 12670,
+    "raw_runs": [
+      {
+        "total_ms": 0.447,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0616,
+          "M2_encaps_sign_verify_decaps": 0.099,
+          "KME_enc_keys": 0.0128,
+          "M3_sign_serialize_parse_verify": 0.0548,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.099,
+          "M4_finished_generate_verify": 0.0204,
+          "M5_finished_generate_verify": 0.0181
+        }
+      },
+      {
+        "total_ms": 0.4337,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.061,
+          "M2_encaps_sign_verify_decaps": 0.0989,
+          "KME_enc_keys": 0.0136,
+          "M3_sign_serialize_parse_verify": 0.055,
+          "KME_dec_keys": 0.0055,
+          "dual_prf_and_expansion_both_peers": 0.0961,
+          "M4_finished_generate_verify": 0.0178,
+          "M5_finished_generate_verify": 0.0189
+        }
+      },
+      {
+        "total_ms": 0.4528,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0612,
+          "M2_encaps_sign_verify_decaps": 0.0992,
+          "KME_enc_keys": 0.0127,
+          "M3_sign_serialize_parse_verify": 0.0542,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.1061,
+          "M4_finished_generate_verify": 0.024,
+          "M5_finished_generate_verify": 0.0233
+        }
+      },
+      {
+        "total_ms": 0.5081,
+        "step_ms": {
+          "ephemeral_keygen": 0.0026,
+          "M1_sign_serialize_parse_verify": 0.0658,
+          "M2_encaps_sign_verify_decaps": 0.1079,
+          "KME_enc_keys": 0.0141,
+          "M3_sign_serialize_parse_verify": 0.0603,
+          "KME_dec_keys": 0.0063,
+          "dual_prf_and_expansion_both_peers": 0.1343,
+          "M4_finished_generate_verify": 0.0225,
+          "M5_finished_generate_verify": 0.0229
+        }
+      },
+      {
+        "total_ms": 0.5174,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0676,
+          "M2_encaps_sign_verify_decaps": 0.1073,
+          "KME_enc_keys": 0.0134,
+          "M3_sign_serialize_parse_verify": 0.0604,
+          "KME_dec_keys": 0.0057,
+          "dual_prf_and_expansion_both_peers": 0.1436,
+          "M4_finished_generate_verify": 0.023,
+          "M5_finished_generate_verify": 0.023
+        }
+      },
+      {
+        "total_ms": 0.5075,
+        "step_ms": {
+          "ephemeral_keygen": 0.0027,
+          "M1_sign_serialize_parse_verify": 0.066,
+          "M2_encaps_sign_verify_decaps": 0.1077,
+          "KME_enc_keys": 0.0142,
+          "M3_sign_serialize_parse_verify": 0.0607,
+          "KME_dec_keys": 0.0061,
+          "dual_prf_and_expansion_both_peers": 0.1336,
+          "M4_finished_generate_verify": 0.0222,
+          "M5_finished_generate_verify": 0.0232
+        }
+      },
+      {
+        "total_ms": 0.5166,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0669,
+          "M2_encaps_sign_verify_decaps": 0.1069,
+          "KME_enc_keys": 0.0134,
+          "M3_sign_serialize_parse_verify": 0.0599,
+          "KME_dec_keys": 0.0057,
+          "dual_prf_and_expansion_both_peers": 0.1452,
+          "M4_finished_generate_verify": 0.0225,
+          "M5_finished_generate_verify": 0.0228
+        }
+      },
+      {
+        "total_ms": 0.5041,
+        "step_ms": {
+          "ephemeral_keygen": 0.0026,
+          "M1_sign_serialize_parse_verify": 0.0656,
+          "M2_encaps_sign_verify_decaps": 0.1073,
+          "KME_enc_keys": 0.0134,
+          "M3_sign_serialize_parse_verify": 0.0598,
+          "KME_dec_keys": 0.0059,
+          "dual_prf_and_expansion_both_peers": 0.1337,
+          "M4_finished_generate_verify": 0.0222,
+          "M5_finished_generate_verify": 0.0227
+        }
+      },
+      {
+        "total_ms": 0.5649,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0675,
+          "M2_encaps_sign_verify_decaps": 0.1068,
+          "KME_enc_keys": 0.0127,
+          "M3_sign_serialize_parse_verify": 0.0593,
+          "KME_dec_keys": 0.0057,
+          "dual_prf_and_expansion_both_peers": 0.1928,
+          "M4_finished_generate_verify": 0.0231,
+          "M5_finished_generate_verify": 0.0228
+        }
+      },
+      {
+        "total_ms": 0.5113,
+        "step_ms": {
+          "ephemeral_keygen": 0.0031,
+          "M1_sign_serialize_parse_verify": 0.0672,
+          "M2_encaps_sign_verify_decaps": 0.1084,
+          "KME_enc_keys": 0.0161,
+          "M3_sign_serialize_parse_verify": 0.0603,
+          "KME_dec_keys": 0.0064,
+          "dual_prf_and_expansion_both_peers": 0.1337,
+          "M4_finished_generate_verify": 0.0222,
+          "M5_finished_generate_verify": 0.0226
+        }
+      },
+      {
+        "total_ms": 0.5173,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0669,
+          "M2_encaps_sign_verify_decaps": 0.1074,
+          "KME_enc_keys": 0.0138,
+          "M3_sign_serialize_parse_verify": 0.0606,
+          "KME_dec_keys": 0.0059,
+          "dual_prf_and_expansion_both_peers": 0.144,
+          "M4_finished_generate_verify": 0.0225,
+          "M5_finished_generate_verify": 0.0227
+        }
+      },
+      {
+        "total_ms": 0.716,
+        "step_ms": {
+          "ephemeral_keygen": 0.0028,
+          "M1_sign_serialize_parse_verify": 0.0618,
+          "M2_encaps_sign_verify_decaps": 0.1002,
+          "KME_enc_keys": 0.0135,
+          "M3_sign_serialize_parse_verify": 0.0735,
+          "KME_dec_keys": 0.0076,
+          "dual_prf_and_expansion_both_peers": 0.271,
+          "M4_finished_generate_verify": 0.0317,
+          "M5_finished_generate_verify": 0.0244
+        }
+      },
+      {
+        "total_ms": 0.5758,
+        "step_ms": {
+          "ephemeral_keygen": 0.0078,
+          "M1_sign_serialize_parse_verify": 0.0767,
+          "M2_encaps_sign_verify_decaps": 0.1674,
+          "KME_enc_keys": 0.0293,
+          "M3_sign_serialize_parse_verify": 0.0648,
+          "KME_dec_keys": 0.0093,
+          "dual_prf_and_expansion_both_peers": 0.1065,
+          "M4_finished_generate_verify": 0.0193,
+          "M5_finished_generate_verify": 0.018
+        }
+      },
+      {
+        "total_ms": 0.4582,
+        "step_ms": {
+          "ephemeral_keygen": 0.0036,
+          "M1_sign_serialize_parse_verify": 0.0643,
+          "M2_encaps_sign_verify_decaps": 0.1043,
+          "KME_enc_keys": 0.0216,
+          "M3_sign_serialize_parse_verify": 0.0567,
+          "KME_dec_keys": 0.0068,
+          "dual_prf_and_expansion_both_peers": 0.0982,
+          "M4_finished_generate_verify": 0.0175,
+          "M5_finished_generate_verify": 0.0164
+        }
+      },
+      {
+        "total_ms": 0.4404,
+        "step_ms": {
+          "ephemeral_keygen": 0.0026,
+          "M1_sign_serialize_parse_verify": 0.0696,
+          "M2_encaps_sign_verify_decaps": 0.1,
+          "KME_enc_keys": 0.0142,
+          "M3_sign_serialize_parse_verify": 0.0548,
+          "KME_dec_keys": 0.0057,
+          "dual_prf_and_expansion_both_peers": 0.0958,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4375,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0599,
+          "M2_encaps_sign_verify_decaps": 0.1003,
+          "KME_enc_keys": 0.0126,
+          "M3_sign_serialize_parse_verify": 0.0551,
+          "KME_dec_keys": 0.0055,
+          "dual_prf_and_expansion_both_peers": 0.1005,
+          "M4_finished_generate_verify": 0.018,
+          "M5_finished_generate_verify": 0.0183
+        }
+      },
+      {
+        "total_ms": 0.5857,
+        "step_ms": {
+          "ephemeral_keygen": 0.0033,
+          "M1_sign_serialize_parse_verify": 0.0639,
+          "M2_encaps_sign_verify_decaps": 0.1979,
+          "KME_enc_keys": 0.0245,
+          "M3_sign_serialize_parse_verify": 0.0642,
+          "KME_dec_keys": 0.0071,
+          "dual_prf_and_expansion_both_peers": 0.1009,
+          "M4_finished_generate_verify": 0.0178,
+          "M5_finished_generate_verify": 0.0165
+        }
+      },
+      {
+        "total_ms": 0.4304,
+        "step_ms": {
+          "ephemeral_keygen": 0.0028,
+          "M1_sign_serialize_parse_verify": 0.0598,
+          "M2_encaps_sign_verify_decaps": 0.0998,
+          "KME_enc_keys": 0.0128,
+          "M3_sign_serialize_parse_verify": 0.0543,
+          "KME_dec_keys": 0.0057,
+          "dual_prf_and_expansion_both_peers": 0.0972,
+          "M4_finished_generate_verify": 0.0173,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4345,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0611,
+          "M2_encaps_sign_verify_decaps": 0.1047,
+          "KME_enc_keys": 0.013,
+          "M3_sign_serialize_parse_verify": 0.0541,
+          "KME_dec_keys": 0.0055,
+          "dual_prf_and_expansion_both_peers": 0.0962,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4227,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0587,
+          "M2_encaps_sign_verify_decaps": 0.0984,
+          "KME_enc_keys": 0.0124,
+          "M3_sign_serialize_parse_verify": 0.0538,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0953,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4383,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0688,
+          "M2_encaps_sign_verify_decaps": 0.0985,
+          "KME_enc_keys": 0.0126,
+          "M3_sign_serialize_parse_verify": 0.054,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.0959,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4225,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0587,
+          "M2_encaps_sign_verify_decaps": 0.0977,
+          "KME_enc_keys": 0.0129,
+          "M3_sign_serialize_parse_verify": 0.0537,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0956,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.0161
+        }
+      },
+      {
+        "total_ms": 0.4304,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0607,
+          "M2_encaps_sign_verify_decaps": 0.098,
+          "KME_enc_keys": 0.0117,
+          "M3_sign_serialize_parse_verify": 0.0535,
+          "KME_dec_keys": 0.005,
+          "dual_prf_and_expansion_both_peers": 0.0956,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0238
+        }
+      },
+      {
+        "total_ms": 0.4235,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0592,
+          "M2_encaps_sign_verify_decaps": 0.0985,
+          "KME_enc_keys": 0.0122,
+          "M3_sign_serialize_parse_verify": 0.0536,
+          "KME_dec_keys": 0.005,
+          "dual_prf_and_expansion_both_peers": 0.0959,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4246,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0603,
+          "M2_encaps_sign_verify_decaps": 0.0983,
+          "KME_enc_keys": 0.012,
+          "M3_sign_serialize_parse_verify": 0.0538,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0964,
+          "M4_finished_generate_verify": 0.0173,
+          "M5_finished_generate_verify": 0.0161
+        }
+      },
+      {
+        "total_ms": 0.4252,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0583,
+          "M2_encaps_sign_verify_decaps": 0.1016,
+          "KME_enc_keys": 0.0121,
+          "M3_sign_serialize_parse_verify": 0.0538,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.0961,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4221,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0597,
+          "M2_encaps_sign_verify_decaps": 0.0982,
+          "KME_enc_keys": 0.0114,
+          "M3_sign_serialize_parse_verify": 0.0532,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.096,
+          "M4_finished_generate_verify": 0.0173,
+          "M5_finished_generate_verify": 0.0161
+        }
+      },
+      {
+        "total_ms": 0.4233,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0578,
+          "M2_encaps_sign_verify_decaps": 0.0975,
+          "KME_enc_keys": 0.0119,
+          "M3_sign_serialize_parse_verify": 0.0534,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.0958,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.0165
+        }
+      },
+      {
+        "total_ms": 0.4223,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0607,
+          "M2_encaps_sign_verify_decaps": 0.0981,
+          "KME_enc_keys": 0.0123,
+          "M3_sign_serialize_parse_verify": 0.0535,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.0946,
+          "M4_finished_generate_verify": 0.0169,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4288,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0582,
+          "M2_encaps_sign_verify_decaps": 0.1004,
+          "KME_enc_keys": 0.0123,
+          "M3_sign_serialize_parse_verify": 0.054,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0952,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.02
+        }
+      },
+      {
+        "total_ms": 0.5274,
+        "step_ms": {
+          "ephemeral_keygen": 0.0049,
+          "M1_sign_serialize_parse_verify": 0.1003,
+          "M2_encaps_sign_verify_decaps": 0.1341,
+          "KME_enc_keys": 0.0159,
+          "M3_sign_serialize_parse_verify": 0.0645,
+          "KME_dec_keys": 0.0061,
+          "dual_prf_and_expansion_both_peers": 0.0982,
+          "M4_finished_generate_verify": 0.0177,
+          "M5_finished_generate_verify": 0.0165
+        }
+      },
+      {
+        "total_ms": 0.4253,
+        "step_ms": {
+          "ephemeral_keygen": 0.0026,
+          "M1_sign_serialize_parse_verify": 0.0596,
+          "M2_encaps_sign_verify_decaps": 0.0983,
+          "KME_enc_keys": 0.0122,
+          "M3_sign_serialize_parse_verify": 0.0541,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0969,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0161
+        }
+      },
+      {
+        "total_ms": 0.5554,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0611,
+          "M2_encaps_sign_verify_decaps": 0.1359,
+          "KME_enc_keys": 0.0222,
+          "M3_sign_serialize_parse_verify": 0.0659,
+          "KME_dec_keys": 0.0063,
+          "dual_prf_and_expansion_both_peers": 0.1344,
+          "M4_finished_generate_verify": 0.0223,
+          "M5_finished_generate_verify": 0.0228
+        }
+      },
+      {
+        "total_ms": 0.5046,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0653,
+          "M2_encaps_sign_verify_decaps": 0.1077,
+          "KME_enc_keys": 0.013,
+          "M3_sign_serialize_parse_verify": 0.0597,
+          "KME_dec_keys": 0.0058,
+          "dual_prf_and_expansion_both_peers": 0.1345,
+          "M4_finished_generate_verify": 0.0223,
+          "M5_finished_generate_verify": 0.0227
+        }
+      },
+      {
+        "total_ms": 0.4421,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.067,
+          "M2_encaps_sign_verify_decaps": 0.1066,
+          "KME_enc_keys": 0.0123,
+          "M3_sign_serialize_parse_verify": 0.0543,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.0962,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0161
+        }
+      },
+      {
+        "total_ms": 0.423,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0584,
+          "M2_encaps_sign_verify_decaps": 0.0983,
+          "KME_enc_keys": 0.0125,
+          "M3_sign_serialize_parse_verify": 0.0536,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0961,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.0166
+        }
+      },
+      {
+        "total_ms": 0.4268,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0602,
+          "M2_encaps_sign_verify_decaps": 0.0979,
+          "KME_enc_keys": 0.0121,
+          "M3_sign_serialize_parse_verify": 0.0574,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.0956,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4213,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0583,
+          "M2_encaps_sign_verify_decaps": 0.0982,
+          "KME_enc_keys": 0.0121,
+          "M3_sign_serialize_parse_verify": 0.0531,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.0961,
+          "M4_finished_generate_verify": 0.0168,
+          "M5_finished_generate_verify": 0.0164
+        }
+      },
+      {
+        "total_ms": 0.4585,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0601,
+          "M2_encaps_sign_verify_decaps": 0.0982,
+          "KME_enc_keys": 0.0117,
+          "M3_sign_serialize_parse_verify": 0.0531,
+          "KME_dec_keys": 0.005,
+          "dual_prf_and_expansion_both_peers": 0.132,
+          "M4_finished_generate_verify": 0.0172,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4209,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0588,
+          "M2_encaps_sign_verify_decaps": 0.098,
+          "KME_enc_keys": 0.0119,
+          "M3_sign_serialize_parse_verify": 0.0532,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0955,
+          "M4_finished_generate_verify": 0.0168,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4213,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0606,
+          "M2_encaps_sign_verify_decaps": 0.0978,
+          "KME_enc_keys": 0.0115,
+          "M3_sign_serialize_parse_verify": 0.0531,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.0948,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0161
+        }
+      },
+      {
+        "total_ms": 0.4242,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0617,
+          "M2_encaps_sign_verify_decaps": 0.0988,
+          "KME_enc_keys": 0.0118,
+          "M3_sign_serialize_parse_verify": 0.0533,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.0956,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.016
+        }
+      },
+      {
+        "total_ms": 0.4221,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0607,
+          "M2_encaps_sign_verify_decaps": 0.0983,
+          "KME_enc_keys": 0.0116,
+          "M3_sign_serialize_parse_verify": 0.0532,
+          "KME_dec_keys": 0.005,
+          "dual_prf_and_expansion_both_peers": 0.0952,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0161
+        }
+      },
+      {
+        "total_ms": 0.4242,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0585,
+          "M2_encaps_sign_verify_decaps": 0.0981,
+          "KME_enc_keys": 0.012,
+          "M3_sign_serialize_parse_verify": 0.0571,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.0956,
+          "M4_finished_generate_verify": 0.0167,
+          "M5_finished_generate_verify": 0.016
+        }
+      },
+      {
+        "total_ms": 0.422,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0602,
+          "M2_encaps_sign_verify_decaps": 0.0976,
+          "KME_enc_keys": 0.012,
+          "M3_sign_serialize_parse_verify": 0.0533,
+          "KME_dec_keys": 0.005,
+          "dual_prf_and_expansion_both_peers": 0.0955,
+          "M4_finished_generate_verify": 0.0168,
+          "M5_finished_generate_verify": 0.016
+        }
+      },
+      {
+        "total_ms": 0.4244,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0581,
+          "M2_encaps_sign_verify_decaps": 0.0979,
+          "KME_enc_keys": 0.012,
+          "M3_sign_serialize_parse_verify": 0.053,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.1003,
+          "M4_finished_generate_verify": 0.0168,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.422,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.06,
+          "M2_encaps_sign_verify_decaps": 0.0977,
+          "KME_enc_keys": 0.0117,
+          "M3_sign_serialize_parse_verify": 0.0532,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0957,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4207,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0583,
+          "M2_encaps_sign_verify_decaps": 0.0977,
+          "KME_enc_keys": 0.0114,
+          "M3_sign_serialize_parse_verify": 0.0533,
+          "KME_dec_keys": 0.0049,
+          "dual_prf_and_expansion_both_peers": 0.0963,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.9995,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.1446,
+          "M2_encaps_sign_verify_decaps": 0.2558,
+          "KME_enc_keys": 0.0383,
+          "M3_sign_serialize_parse_verify": 0.1124,
+          "KME_dec_keys": 0.0121,
+          "dual_prf_and_expansion_both_peers": 0.235,
+          "M4_finished_generate_verify": 0.0387,
+          "M5_finished_generate_verify": 0.0353
+        }
+      },
+      {
+        "total_ms": 0.9062,
+        "step_ms": {
+          "ephemeral_keygen": 0.0048,
+          "M1_sign_serialize_parse_verify": 0.1102,
+          "M2_encaps_sign_verify_decaps": 0.2133,
+          "KME_enc_keys": 0.0373,
+          "M3_sign_serialize_parse_verify": 0.104,
+          "KME_dec_keys": 0.0133,
+          "dual_prf_and_expansion_both_peers": 0.2266,
+          "M4_finished_generate_verify": 0.0376,
+          "M5_finished_generate_verify": 0.0363
+        }
+      },
+      {
+        "total_ms": 0.906,
+        "step_ms": {
+          "ephemeral_keygen": 0.0062,
+          "M1_sign_serialize_parse_verify": 0.1188,
+          "M2_encaps_sign_verify_decaps": 0.2074,
+          "KME_enc_keys": 0.0286,
+          "M3_sign_serialize_parse_verify": 0.1082,
+          "KME_dec_keys": 0.0106,
+          "dual_prf_and_expansion_both_peers": 0.2207,
+          "M4_finished_generate_verify": 0.0375,
+          "M5_finished_generate_verify": 0.0375
+        }
+      },
+      {
+        "total_ms": 0.876,
+        "step_ms": {
+          "ephemeral_keygen": 0.0041,
+          "M1_sign_serialize_parse_verify": 0.1171,
+          "M2_encaps_sign_verify_decaps": 0.1985,
+          "KME_enc_keys": 0.0249,
+          "M3_sign_serialize_parse_verify": 0.1039,
+          "KME_dec_keys": 0.0099,
+          "dual_prf_and_expansion_both_peers": 0.2323,
+          "M4_finished_generate_verify": 0.0396,
+          "M5_finished_generate_verify": 0.0276
+        }
+      },
+      {
+        "total_ms": 0.6515,
+        "step_ms": {
+          "ephemeral_keygen": 0.0058,
+          "M1_sign_serialize_parse_verify": 0.0925,
+          "M2_encaps_sign_verify_decaps": 0.135,
+          "KME_enc_keys": 0.0228,
+          "M3_sign_serialize_parse_verify": 0.0897,
+          "KME_dec_keys": 0.0119,
+          "dual_prf_and_expansion_both_peers": 0.158,
+          "M4_finished_generate_verify": 0.0232,
+          "M5_finished_generate_verify": 0.0229
+        }
+      },
+      {
+        "total_ms": 0.5169,
+        "step_ms": {
+          "ephemeral_keygen": 0.0034,
+          "M1_sign_serialize_parse_verify": 0.0675,
+          "M2_encaps_sign_verify_decaps": 0.1091,
+          "KME_enc_keys": 0.0165,
+          "M3_sign_serialize_parse_verify": 0.061,
+          "KME_dec_keys": 0.0066,
+          "dual_prf_and_expansion_both_peers": 0.1347,
+          "M4_finished_generate_verify": 0.0224,
+          "M5_finished_generate_verify": 0.0229
+        }
+      },
+      {
+        "total_ms": 0.4642,
+        "step_ms": {
+          "ephemeral_keygen": 0.0026,
+          "M1_sign_serialize_parse_verify": 0.0678,
+          "M2_encaps_sign_verify_decaps": 0.1075,
+          "KME_enc_keys": 0.0142,
+          "M3_sign_serialize_parse_verify": 0.0654,
+          "KME_dec_keys": 0.006,
+          "dual_prf_and_expansion_both_peers": 0.0976,
+          "M4_finished_generate_verify": 0.0178,
+          "M5_finished_generate_verify": 0.0169
+        }
+      },
+      {
+        "total_ms": 0.4292,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0601,
+          "M2_encaps_sign_verify_decaps": 0.0996,
+          "KME_enc_keys": 0.0135,
+          "M3_sign_serialize_parse_verify": 0.0552,
+          "KME_dec_keys": 0.0055,
+          "dual_prf_and_expansion_both_peers": 0.0958,
+          "M4_finished_generate_verify": 0.0176,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4363,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0609,
+          "M2_encaps_sign_verify_decaps": 0.0988,
+          "KME_enc_keys": 0.0127,
+          "M3_sign_serialize_parse_verify": 0.0551,
+          "KME_dec_keys": 0.0056,
+          "dual_prf_and_expansion_both_peers": 0.1031,
+          "M4_finished_generate_verify": 0.0176,
+          "M5_finished_generate_verify": 0.0164
+        }
+      },
+      {
+        "total_ms": 0.4239,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0591,
+          "M2_encaps_sign_verify_decaps": 0.0983,
+          "KME_enc_keys": 0.0126,
+          "M3_sign_serialize_parse_verify": 0.0538,
+          "KME_dec_keys": 0.0055,
+          "dual_prf_and_expansion_both_peers": 0.0955,
+          "M4_finished_generate_verify": 0.0175,
+          "M5_finished_generate_verify": 0.0161
+        }
+      },
+      {
+        "total_ms": 0.4236,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0603,
+          "M2_encaps_sign_verify_decaps": 0.0983,
+          "KME_enc_keys": 0.0121,
+          "M3_sign_serialize_parse_verify": 0.0535,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.0951,
+          "M4_finished_generate_verify": 0.0173,
+          "M5_finished_generate_verify": 0.0166
+        }
+      },
+      {
+        "total_ms": 0.4315,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0658,
+          "M2_encaps_sign_verify_decaps": 0.0986,
+          "KME_enc_keys": 0.0132,
+          "M3_sign_serialize_parse_verify": 0.0541,
+          "KME_dec_keys": 0.0054,
+          "dual_prf_and_expansion_both_peers": 0.0952,
+          "M4_finished_generate_verify": 0.0169,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4218,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0601,
+          "M2_encaps_sign_verify_decaps": 0.098,
+          "KME_enc_keys": 0.0122,
+          "M3_sign_serialize_parse_verify": 0.0532,
+          "KME_dec_keys": 0.0054,
+          "dual_prf_and_expansion_both_peers": 0.0943,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.0161
+        }
+      },
+      {
+        "total_ms": 0.4277,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.058,
+          "M2_encaps_sign_verify_decaps": 0.0977,
+          "KME_enc_keys": 0.0125,
+          "M3_sign_serialize_parse_verify": 0.0542,
+          "KME_dec_keys": 0.0055,
+          "dual_prf_and_expansion_both_peers": 0.0953,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4204,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0599,
+          "M2_encaps_sign_verify_decaps": 0.0974,
+          "KME_enc_keys": 0.0119,
+          "M3_sign_serialize_parse_verify": 0.0531,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0951,
+          "M4_finished_generate_verify": 0.0167,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4267,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0583,
+          "M2_encaps_sign_verify_decaps": 0.0974,
+          "KME_enc_keys": 0.0123,
+          "M3_sign_serialize_parse_verify": 0.053,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.1022,
+          "M4_finished_generate_verify": 0.0172,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.421,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0601,
+          "M2_encaps_sign_verify_decaps": 0.0975,
+          "KME_enc_keys": 0.0124,
+          "M3_sign_serialize_parse_verify": 0.0529,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.0946,
+          "M4_finished_generate_verify": 0.0169,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4216,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.058,
+          "M2_encaps_sign_verify_decaps": 0.0979,
+          "KME_enc_keys": 0.0117,
+          "M3_sign_serialize_parse_verify": 0.0533,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.0967,
+          "M4_finished_generate_verify": 0.0172,
+          "M5_finished_generate_verify": 0.0164
+        }
+      },
+      {
+        "total_ms": 0.4306,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0672,
+          "M2_encaps_sign_verify_decaps": 0.0981,
+          "KME_enc_keys": 0.0121,
+          "M3_sign_serialize_parse_verify": 0.0536,
+          "KME_dec_keys": 0.0054,
+          "dual_prf_and_expansion_both_peers": 0.0955,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.4188,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0587,
+          "M2_encaps_sign_verify_decaps": 0.0973,
+          "KME_enc_keys": 0.0116,
+          "M3_sign_serialize_parse_verify": 0.0531,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.0951,
+          "M4_finished_generate_verify": 0.017,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4279,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0596,
+          "M2_encaps_sign_verify_decaps": 0.1033,
+          "KME_enc_keys": 0.0123,
+          "M3_sign_serialize_parse_verify": 0.0538,
+          "KME_dec_keys": 0.0054,
+          "dual_prf_and_expansion_both_peers": 0.095,
+          "M4_finished_generate_verify": 0.0168,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.418,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0577,
+          "M2_encaps_sign_verify_decaps": 0.0978,
+          "KME_enc_keys": 0.0117,
+          "M3_sign_serialize_parse_verify": 0.0529,
+          "KME_dec_keys": 0.005,
+          "dual_prf_and_expansion_both_peers": 0.0952,
+          "M4_finished_generate_verify": 0.0168,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.5313,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0597,
+          "M2_encaps_sign_verify_decaps": 0.0976,
+          "KME_enc_keys": 0.012,
+          "M3_sign_serialize_parse_verify": 0.0528,
+          "KME_dec_keys": 0.005,
+          "dual_prf_and_expansion_both_peers": 0.1925,
+          "M4_finished_generate_verify": 0.0231,
+          "M5_finished_generate_verify": 0.0229
+        }
+      },
+      {
+        "total_ms": 0.5066,
+        "step_ms": {
+          "ephemeral_keygen": 0.0033,
+          "M1_sign_serialize_parse_verify": 0.0657,
+          "M2_encaps_sign_verify_decaps": 0.1078,
+          "KME_enc_keys": 0.0151,
+          "M3_sign_serialize_parse_verify": 0.0597,
+          "KME_dec_keys": 0.0058,
+          "dual_prf_and_expansion_both_peers": 0.1338,
+          "M4_finished_generate_verify": 0.0221,
+          "M5_finished_generate_verify": 0.0227
+        }
+      },
+      {
+        "total_ms": 0.5613,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0668,
+          "M2_encaps_sign_verify_decaps": 0.1067,
+          "KME_enc_keys": 0.0136,
+          "M3_sign_serialize_parse_verify": 0.0597,
+          "KME_dec_keys": 0.0056,
+          "dual_prf_and_expansion_both_peers": 0.1897,
+          "M4_finished_generate_verify": 0.0231,
+          "M5_finished_generate_verify": 0.0229
+        }
+      },
+      {
+        "total_ms": 0.5088,
+        "step_ms": {
+          "ephemeral_keygen": 0.0032,
+          "M1_sign_serialize_parse_verify": 0.0661,
+          "M2_encaps_sign_verify_decaps": 0.1081,
+          "KME_enc_keys": 0.0149,
+          "M3_sign_serialize_parse_verify": 0.0603,
+          "KME_dec_keys": 0.006,
+          "dual_prf_and_expansion_both_peers": 0.1345,
+          "M4_finished_generate_verify": 0.0224,
+          "M5_finished_generate_verify": 0.0228
+        }
+      },
+      {
+        "total_ms": 0.4939,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0667,
+          "M2_encaps_sign_verify_decaps": 0.1381,
+          "KME_enc_keys": 0.013,
+          "M3_sign_serialize_parse_verify": 0.0596,
+          "KME_dec_keys": 0.0057,
+          "dual_prf_and_expansion_both_peers": 0.0989,
+          "M4_finished_generate_verify": 0.018,
+          "M5_finished_generate_verify": 0.0168
+        }
+      },
+      {
+        "total_ms": 0.4262,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0592,
+          "M2_encaps_sign_verify_decaps": 0.0983,
+          "KME_enc_keys": 0.0127,
+          "M3_sign_serialize_parse_verify": 0.0541,
+          "KME_dec_keys": 0.0055,
+          "dual_prf_and_expansion_both_peers": 0.0968,
+          "M4_finished_generate_verify": 0.0175,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4409,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0603,
+          "M2_encaps_sign_verify_decaps": 0.0982,
+          "KME_enc_keys": 0.0121,
+          "M3_sign_serialize_parse_verify": 0.0532,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.1125,
+          "M4_finished_generate_verify": 0.0178,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4233,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0589,
+          "M2_encaps_sign_verify_decaps": 0.0984,
+          "KME_enc_keys": 0.0125,
+          "M3_sign_serialize_parse_verify": 0.0536,
+          "KME_dec_keys": 0.0054,
+          "dual_prf_and_expansion_both_peers": 0.0959,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4225,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0603,
+          "M2_encaps_sign_verify_decaps": 0.0983,
+          "KME_enc_keys": 0.012,
+          "M3_sign_serialize_parse_verify": 0.0531,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.0953,
+          "M4_finished_generate_verify": 0.0172,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.8687,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0585,
+          "M2_encaps_sign_verify_decaps": 0.1777,
+          "KME_enc_keys": 0.0247,
+          "M3_sign_serialize_parse_verify": 0.0942,
+          "KME_dec_keys": 0.0083,
+          "dual_prf_and_expansion_both_peers": 0.2699,
+          "M4_finished_generate_verify": 0.0394,
+          "M5_finished_generate_verify": 0.0995
+        }
+      },
+      {
+        "total_ms": 0.9311,
+        "step_ms": {
+          "ephemeral_keygen": 0.0092,
+          "M1_sign_serialize_parse_verify": 0.1625,
+          "M2_encaps_sign_verify_decaps": 0.1896,
+          "KME_enc_keys": 0.0326,
+          "M3_sign_serialize_parse_verify": 0.1061,
+          "KME_dec_keys": 0.0123,
+          "dual_prf_and_expansion_both_peers": 0.2217,
+          "M4_finished_generate_verify": 0.039,
+          "M5_finished_generate_verify": 0.038
+        }
+      },
+      {
+        "total_ms": 0.8796,
+        "step_ms": {
+          "ephemeral_keygen": 0.0056,
+          "M1_sign_serialize_parse_verify": 0.1212,
+          "M2_encaps_sign_verify_decaps": 0.1962,
+          "KME_enc_keys": 0.0305,
+          "M3_sign_serialize_parse_verify": 0.0975,
+          "KME_dec_keys": 0.0114,
+          "dual_prf_and_expansion_both_peers": 0.2219,
+          "M4_finished_generate_verify": 0.0368,
+          "M5_finished_generate_verify": 0.0386
+        }
+      },
+      {
+        "total_ms": 0.8971,
+        "step_ms": {
+          "ephemeral_keygen": 0.0054,
+          "M1_sign_serialize_parse_verify": 0.1197,
+          "M2_encaps_sign_verify_decaps": 0.1952,
+          "KME_enc_keys": 0.0272,
+          "M3_sign_serialize_parse_verify": 0.108,
+          "KME_dec_keys": 0.0105,
+          "dual_prf_and_expansion_both_peers": 0.2205,
+          "M4_finished_generate_verify": 0.0366,
+          "M5_finished_generate_verify": 0.0377
+        }
+      },
+      {
+        "total_ms": 0.8861,
+        "step_ms": {
+          "ephemeral_keygen": 0.0039,
+          "M1_sign_serialize_parse_verify": 0.1175,
+          "M2_encaps_sign_verify_decaps": 0.1947,
+          "KME_enc_keys": 0.0226,
+          "M3_sign_serialize_parse_verify": 0.1121,
+          "KME_dec_keys": 0.0103,
+          "dual_prf_and_expansion_both_peers": 0.2159,
+          "M4_finished_generate_verify": 0.0349,
+          "M5_finished_generate_verify": 0.0541
+        }
+      },
+      {
+        "total_ms": 0.6093,
+        "step_ms": {
+          "ephemeral_keygen": 0.0063,
+          "M1_sign_serialize_parse_verify": 0.0839,
+          "M2_encaps_sign_verify_decaps": 0.1592,
+          "KME_enc_keys": 0.0233,
+          "M3_sign_serialize_parse_verify": 0.0629,
+          "KME_dec_keys": 0.0079,
+          "dual_prf_and_expansion_both_peers": 0.1533,
+          "M4_finished_generate_verify": 0.0185,
+          "M5_finished_generate_verify": 0.0167
+        }
+      },
+      {
+        "total_ms": 0.4327,
+        "step_ms": {
+          "ephemeral_keygen": 0.0027,
+          "M1_sign_serialize_parse_verify": 0.0604,
+          "M2_encaps_sign_verify_decaps": 0.0995,
+          "KME_enc_keys": 0.0143,
+          "M3_sign_serialize_parse_verify": 0.0548,
+          "KME_dec_keys": 0.0057,
+          "dual_prf_and_expansion_both_peers": 0.0969,
+          "M4_finished_generate_verify": 0.0174,
+          "M5_finished_generate_verify": 0.0165
+        }
+      },
+      {
+        "total_ms": 0.4276,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0611,
+          "M2_encaps_sign_verify_decaps": 0.0985,
+          "KME_enc_keys": 0.013,
+          "M3_sign_serialize_parse_verify": 0.0541,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0955,
+          "M4_finished_generate_verify": 0.0174,
+          "M5_finished_generate_verify": 0.0162
+        }
+      },
+      {
+        "total_ms": 0.5654,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0589,
+          "M2_encaps_sign_verify_decaps": 0.1624,
+          "KME_enc_keys": 0.0171,
+          "M3_sign_serialize_parse_verify": 0.0633,
+          "KME_dec_keys": 0.0062,
+          "dual_prf_and_expansion_both_peers": 0.135,
+          "M4_finished_generate_verify": 0.0225,
+          "M5_finished_generate_verify": 0.0226
+        }
+      },
+      {
+        "total_ms": 0.5051,
+        "step_ms": {
+          "ephemeral_keygen": 0.0024,
+          "M1_sign_serialize_parse_verify": 0.0671,
+          "M2_encaps_sign_verify_decaps": 0.107,
+          "KME_enc_keys": 0.0132,
+          "M3_sign_serialize_parse_verify": 0.0596,
+          "KME_dec_keys": 0.0059,
+          "dual_prf_and_expansion_both_peers": 0.1337,
+          "M4_finished_generate_verify": 0.0223,
+          "M5_finished_generate_verify": 0.0227
+        }
+      },
+      {
+        "total_ms": 0.5673,
+        "step_ms": {
+          "ephemeral_keygen": 0.0026,
+          "M1_sign_serialize_parse_verify": 0.0684,
+          "M2_encaps_sign_verify_decaps": 0.1608,
+          "KME_enc_keys": 0.016,
+          "M3_sign_serialize_parse_verify": 0.0614,
+          "KME_dec_keys": 0.0063,
+          "dual_prf_and_expansion_both_peers": 0.1341,
+          "M4_finished_generate_verify": 0.0224,
+          "M5_finished_generate_verify": 0.0225
+        }
+      },
+      {
+        "total_ms": 0.5041,
+        "step_ms": {
+          "ephemeral_keygen": 0.0026,
+          "M1_sign_serialize_parse_verify": 0.0674,
+          "M2_encaps_sign_verify_decaps": 0.1071,
+          "KME_enc_keys": 0.0132,
+          "M3_sign_serialize_parse_verify": 0.0597,
+          "KME_dec_keys": 0.0057,
+          "dual_prf_and_expansion_both_peers": 0.1328,
+          "M4_finished_generate_verify": 0.0223,
+          "M5_finished_generate_verify": 0.0224
+        }
+      },
+      {
+        "total_ms": 0.4364,
+        "step_ms": {
+          "ephemeral_keygen": 0.0025,
+          "M1_sign_serialize_parse_verify": 0.0671,
+          "M2_encaps_sign_verify_decaps": 0.101,
+          "KME_enc_keys": 0.0124,
+          "M3_sign_serialize_parse_verify": 0.0542,
+          "KME_dec_keys": 0.0054,
+          "dual_prf_and_expansion_both_peers": 0.0957,
+          "M4_finished_generate_verify": 0.0173,
+          "M5_finished_generate_verify": 0.0167
+        }
+      },
+      {
+        "total_ms": 0.425,
+        "step_ms": {
+          "ephemeral_keygen": 0.0022,
+          "M1_sign_serialize_parse_verify": 0.0607,
+          "M2_encaps_sign_verify_decaps": 0.0984,
+          "KME_enc_keys": 0.0128,
+          "M3_sign_serialize_parse_verify": 0.0541,
+          "KME_dec_keys": 0.0053,
+          "dual_prf_and_expansion_both_peers": 0.0954,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.0164
+        }
+      },
+      {
+        "total_ms": 0.4261,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0587,
+          "M2_encaps_sign_verify_decaps": 0.0976,
+          "KME_enc_keys": 0.0123,
+          "M3_sign_serialize_parse_verify": 0.0542,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.0957,
+          "M4_finished_generate_verify": 0.0176,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4241,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0608,
+          "M2_encaps_sign_verify_decaps": 0.0982,
+          "KME_enc_keys": 0.0124,
+          "M3_sign_serialize_parse_verify": 0.054,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0948,
+          "M4_finished_generate_verify": 0.0172,
+          "M5_finished_generate_verify": 0.016
+        }
+      },
+      {
+        "total_ms": 0.4242,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0584,
+          "M2_encaps_sign_verify_decaps": 0.0977,
+          "KME_enc_keys": 0.0119,
+          "M3_sign_serialize_parse_verify": 0.0535,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.099,
+          "M4_finished_generate_verify": 0.0171,
+          "M5_finished_generate_verify": 0.016
+        }
+      },
+      {
+        "total_ms": 0.4227,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0603,
+          "M2_encaps_sign_verify_decaps": 0.0975,
+          "KME_enc_keys": 0.0119,
+          "M3_sign_serialize_parse_verify": 0.0534,
+          "KME_dec_keys": 0.0052,
+          "dual_prf_and_expansion_both_peers": 0.0956,
+          "M4_finished_generate_verify": 0.0172,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.4206,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0586,
+          "M2_encaps_sign_verify_decaps": 0.0974,
+          "KME_enc_keys": 0.0117,
+          "M3_sign_serialize_parse_verify": 0.0532,
+          "KME_dec_keys": 0.0051,
+          "dual_prf_and_expansion_both_peers": 0.0957,
+          "M4_finished_generate_verify": 0.0173,
+          "M5_finished_generate_verify": 0.0163
+        }
+      },
+      {
+        "total_ms": 0.5089,
+        "step_ms": {
+          "ephemeral_keygen": 0.0023,
+          "M1_sign_serialize_parse_verify": 0.0641,
+          "M2_encaps_sign_verify_decaps": 0.0981,
+          "KME_enc_keys": 0.0118,
+          "M3_sign_serialize_parse_verify": 0.0535,
+          "KME_dec_keys": 0.005,
+          "dual_prf_and_expansion_both_peers": 0.1765,
+          "M4_finished_generate_verify": 0.0178,
+          "M5_finished_generate_verify": 0.0167
+        }
+      },
+      {
+        "total_ms": 0.4299,
+        "step_ms": {
+          "ephemeral_keygen": 0.0027,
+          "M1_sign_serialize_parse_verify": 0.0603,
+          "M2_encaps_sign_verify_decaps": 0.0991,
+          "KME_enc_keys": 0.0135,
+          "M3_sign_serialize_parse_verify": 0.0544,
+          "KME_dec_keys": 0.0057,
+          "dual_prf_and_expansion_both_peers": 0.0959,
+          "M4_finished_generate_verify": 0.0173,
+          "M5_finished_generate_verify": 0.0163
+        }
+      }
+    ]
+  },
+  "combiner_diagnostic": {
+    "interpretation": "algebra and randomness smoke test; not entropy estimation or a security proof",
+    "cases": {
+      "PQC_known": {
+        "samples": 2048,
+        "unique_outputs": 2048,
+        "ones_fraction": 0.5008487701416016,
+        "ones_z_score": 1.2291504594844282
+      },
+      "QKD_known": {
+        "samples": 2048,
+        "unique_outputs": 2048,
+        "ones_fraction": 0.5001888275146484,
+        "ones_z_score": 0.27345145053698516
+      }
+    }
+  },
+  "python": "3.11.9"
+}
